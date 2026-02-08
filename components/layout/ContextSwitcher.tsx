@@ -11,16 +11,16 @@ import {
 } from '@/components/ui/select';
 
 const CITIES = [
-  { name: 'Nairobi', value: 'nairobi' }, // Sunny/Clear
-  { name: 'London', value: 'london' }, // Rain/Clouds
-  { name: 'Reykjavík', value: 'reykjavik' }, // Snow/Ice
-  { name: 'Tokyo', value: 'tokyo' }, // Misty/Clear
-  { name: 'Dubai', value: 'dubai' }, // Sand/Dust/Heat
-  { name: 'New York', value: 'new york' }, // Variable/Clouds
-  { name: 'Mumbai', value: 'mumbai' }, // Haze/Rain
-  { name: 'Sydney', value: 'sydney' }, // Sunny
-  { name: 'Paris', value: 'paris' }, // Drizzle/Clouds
-  { name: 'Seattle', value: 'seattle' }, // Heavy Rain
+  { name: 'Nairobi', value: 'nairobi' },
+  { name: 'London', value: 'london' },
+  { name: 'Reykjavík', value: 'reykjavik' },
+  { name: 'Tokyo', value: 'tokyo' },
+  { name: 'Dubai', value: 'dubai' },
+  { name: 'New York', value: 'new york' },
+  { name: 'Mumbai', value: 'mumbai' },
+  { name: 'Sydney', value: 'sydney' },
+  { name: 'Paris', value: 'paris' },
+  { name: 'Seattle', value: 'seattle' },
 ];
 
 export default function ContextSwitcher() {
@@ -39,6 +39,7 @@ export default function ContextSwitcher() {
         Location:
       </span>
       <Select onValueChange={handleCityChange} defaultValue={currentCity}>
+        {/* Tailwind v4 Canonical: w-35 replaces w-[140px] */}
         <SelectTrigger className='w-35 h-8 text-[10px] uppercase font-bold border-none bg-slate-100 rounded-none focus:ring-0'>
           <SelectValue placeholder='Select City' />
         </SelectTrigger>

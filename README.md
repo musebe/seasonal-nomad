@@ -1,3 +1,4 @@
+
 # Seasonal Nomad: The Context-Aware Storefront
 
 A high-performance, personalized e-commerce storefront built with **Next.js 16**, **Contentful**, and **Cloudinary**. This project demonstrates the "Global-Local" engine, which automatically adapts product visuals based on the user's real-time weather and location.
@@ -22,4 +23,37 @@ A high-performance, personalized e-commerce storefront built with **Next.js 16**
 
 1. **Clone the repo:**
    ```bash
-   git clone [https://github.com/musebe/seasonal-nomad.git](https://github.com/musebe/seasonal-nomad.git)
+   git clone [https://github.com/musebe/seasonal-nomad](https://github.com/musebe/seasonal-nomad)
+
+```
+
+2. **Install dependencies:**
+```bash
+npm install
+
+```
+
+
+3. **Configure Environment Variables:**
+Create a `.env.local` file with your credentials:
+```env
+CONTENTFUL_SPACE_ID=...
+CONTENTFUL_ACCESS_TOKEN=...
+OPENWEATHER_API_KEY=...
+NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=...
+
+```
+
+
+4. **Run the development server:**
+```bash
+npm run dev
+
+```
+
+
+
+## 📖 Architecture Note
+
+This project utilizes the [Cloudinary Contentful Integration](https://cloudinary.com/blog/contentful-integration-update) to allow marketers to manage high-fidelity media directly within the CMS workflow.
+

@@ -1,31 +1,35 @@
-import ContextSwitcher from "./ContextSwitcher";
+// src/components/layout/Navbar.tsx
+import { Suspense } from 'react';
+import ContextSwitcher from './ContextSwitcher';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 export default function Navbar() {
   return (
-    <nav className='sticky top-0 z-50 backdrop-blur-md bg-white/70 border-b border-slate-200'>
-      <div className='max-w-7xl mx-auto px-6 h-16 flex items-center justify-between'>
-        {/* Logo */}
-        <div className='text-xl font-bold tracking-tighter uppercase'>
+    <nav className='sticky top-0 z-50 w-full border-b bg-white/80 backdrop-blur-md'>
+      <div className='container mx-auto flex h-16 items-center justify-between px-4 md:px-8'>
+        <Link href='/' className='text-xl font-bold tracking-tighter uppercase'>
           Apex Nomad
-        </div>
+        </Link>
 
-        {/* Navigation Links */}
-        <div className='hidden md:flex space-x-8 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-600'>
-          <a href='#' className='hover:text-black transition'>
-            Store
-          </a>
-          <a href='#' className='hover:text-black transition'>
-            Collections
-          </a>
-          <a href='#' className='hover:text-black transition'>
-            Innovation
-          </a>
+        <div className='flex items-center gap-6'>
+          {/* THE FIX: Wrap the switcher in Suspense */}
+          <Suspense
+            fallback={
+              <div className='w-35 h-8 bg-slate-100 animate-pulse' />
+            }
+          >
+            <ContextSwitcher />
+          </Suspense>
+
+          <Button
+            variant='default'
+            size='sm'
+            className='hidden sm:inline-flex rounded-none px-6 text-[10px] uppercase font-bold tracking-widest'
+          >
+            Cart (0)
+          </Button>
         </div>
-        <ContextSwitcher />
-        {/* CTA Button */}
-        <button className='bg-black text-white px-5 py-2 text-[10px] font-bold uppercase tracking-widest hover:bg-slate-800 transition shadow-lg'>
-          Cart (0)
-        </button>
       </div>
     </nav>
   );
